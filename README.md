@@ -91,8 +91,8 @@ curl http://192.168.0.16:30080
 
 Манифесты:
 
-- [`manifests/deployment-frontend.yaml`](manifests/deployment-frontend.yaml)
-- [`manifests/deployment-backend.yaml`](manifests/deployment-backend.yaml)
+- [`manifests/deployment-frontend.yaml`](deployment-frontend.yaml)
+- [`manifests/deployment-backend.yaml`](deployment-backend.yaml)
 
 ```bash
 microk8s kubectl apply -f manifests/deployment-frontend.yaml
@@ -106,10 +106,10 @@ microk8s kubectl apply -f manifests/deployment-backend.yaml
 
 Манифесты:
 
-- [`manifests/service-frontend.yaml`](manifests/service-frontend.yaml)
-- [`manifests/service-backend.yaml`](manifests/service-backend.yaml)
+- [`manifests/service-frontend.yaml`](service-frontend.yaml)
+- [`manifests/service-backend.yaml`](service-backend.yaml)
 
-![Сервисы и поды задания 2](screenshots/pods-task2.png)
+![Сервисы и поды задания 2](pods-task2.png)
 
 ### 2.3. Включение Ingress-контроллера
 
@@ -128,14 +128,14 @@ Ingress `example-ingress`:
 Аннотация `nginx.ingress.kubernetes.io/rewrite-target: /` убирает префикс
 `/api`, поэтому запрос попадает на корень multitool.
 
-Манифест: [`manifests/ingress.yaml`](manifests/ingress.yaml)
+Манифест: [`manifests/ingress.yaml`](ingress.yaml)
 
 ```bash
 microk8s kubectl apply -f manifests/ingress.yaml
 microk8s kubectl get ingress
 ```
 
-![Ingress-ресурс](screenshots/ingress.png)
+![Ingress-ресурс](ingress.png)
 
 ### 2.5. Проверка доступа
 
@@ -149,9 +149,9 @@ curl http://192.168.0.16/api
 - `/` — страница «Welcome to nginx!» (frontend)
 - `/api` — страница multitool (backend)
 
-![Ingress: путь /](screenshots/ingress-root-curl.png)
+![Ingress: путь /](ingress-root-curl.png)
 
-![Ingress: путь /api](screenshots/ingress-api-curl.png)
+![Ingress: путь /api](ingress-api-curl.png)
 
 ---
 
@@ -165,15 +165,4 @@ curl http://192.168.0.16/api
 3. **Ingress** — маршрутизация внешнего HTTP-трафика по путям `/` и `/api`
    к разным приложениям.
 
-## Список скриншотов
 
-| Файл | Что на нём |
-|------|------------|
-| `pods.png` | поды задания 1 в статусе Running (2/2) |
-| `svc.png` | сервисы: ClusterIP 9001/9002 и NodePort 30080 |
-| `clusterip-curl.png` | curl из test-pod на 9001 и 9002 |
-| `nodeport-curl.png` | curl снаружи на 192.168.0.16:30080 |
-| `pods-task2.png` | поды frontend и backend |
-| `ingress.png` | вывод `kubectl get ingress` |
-| `ingress-root-curl.png` | ответ на curl `/` |
-| `ingress-api-curl.png` | ответ на curl `/api` |
