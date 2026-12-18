@@ -109,7 +109,7 @@ microk8s kubectl apply -f manifests/deployment-backend.yaml
 - [`manifests/service-frontend.yaml`](service-frontend.yaml)
 - [`manifests/service-backend.yaml`](service-backend.yaml)
 
-![Сервисы и поды задания 2](pods-task2.png)
+![Сервисы и поды задания 2](pods_task2.png)
 
 ### 2.3. Включение Ingress-контроллера
 
@@ -149,9 +149,9 @@ curl http://192.168.0.16/api
 - `/` — страница «Welcome to nginx!» (frontend)
 - `/api` — страница multitool (backend)
 
-![Ingress: путь /](ingress-root-curl.png)
+![Ingress: путь /](ingress_root_curl.png)
 
-![Ingress: путь /api](ingress-api-curl.png)
+![Ingress: путь /api](ingress_api_curl.png)
 
 ---
 
